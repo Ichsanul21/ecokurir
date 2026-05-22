@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KurirEco — Pengiriman Hijau dari Teras Samarinda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --sage: #b8d8ba;
+      --sage-deep: #dd7922;
+      --sage-light: #e8f5e9;
+      --gold: #e8c868;
+      --gold-deep: #c49a3c;
+      --gold-light: #fdf6e3;
+      --sky: #8cc0d8;
+      --sky-deep: #5a9ab8;
+      --sky-light: #e3f2f8;
+      --blush: #e8b0b0;
+      --blush-light: #fce8e8;
+      --cream: #fefcf7;
+      --warm-white: #faf8f2;
+      --off-white: #f5f3ec;
+      --text-primary: #2c3e2e;
+      --text-secondary: #5a6e5c;
+      --text-tertiary: #8a9a8c;
+      --border-light: rgba(106, 158, 110, 0.12);
+      --border-medium: rgba(106, 158, 110, 0.2);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      color: var(--text-primary);
+      background: var(--cream);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+    }
+    /* TEXTURE PATTERNS */
+    .texture-dots {
+      background-image: radial-gradient(circle, rgba(106, 158, 110, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .texture-cross {
+      background-image:
+        linear-gradient(45deg, rgba(106, 158, 110, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(106, 158, 110, 0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(106, 158, 110, 0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(106, 158, 110, 0.04) 75%);
+      background-size: 16px 16px;
+    }
+    .texture-grid {
+      background-image:
+        linear-gradient(rgba(106, 158, 110, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(106, 158, 110, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .texture-diagonal {
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(106, 158, 110, 0.03),
+        rgba(106, 158, 110, 0.03) 1px,
+        transparent 1px,
+        transparent 8px
+      );
+    }
+    .texture-noise {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    }
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.25rem 2.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--cream);
+      border-bottom: 1px solid var(--border-light);
+      transition: all 0.4s ease;
+    }
+    nav.scrolled {
+      padding: 1rem 2.5rem;
+      box-shadow: 0 2px 24px rgba(44, 62, 46, 0.04);
+    }
+    .logo {
+      font-weight: 800; font-size: 1.35rem; color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--sage-deep); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-secondary); font-weight: 500;
+      font-size: 0.88rem; letter-spacing: 0.01em; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--sage-deep); }
+    .nav-btn {
+      padding: 0.6rem 1.5rem; border-radius: 10px; border: none;
+      background: var(--sage-deep);
+      color: white; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      font-family: inherit; transition: all 0.3s ease;
+    }
+    .nav-btn:hover { background: #5a8e5e; transform: translateY(-1px); }
+    /* HERO */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; padding: 8rem 2.5rem 6rem;
+      background: var(--cream);
+      overflow: hidden;
+    }
+    .hero-texture {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(106, 158, 110, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .hero-accent-bar {
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: var(--sage);
+    }
+    .hero-inner {
+      position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      padding: 0.45rem 1rem; border-radius: 8px;
+      background: var(--sage-light); border: 1px solid var(--border-medium);
+      font-size: 0.78rem; font-weight: 600; color: var(--sage-deep);
+      margin-bottom: 1.75rem; letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--sage-deep); animation: pulse 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 800;
+      line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.025em;
+      color: var(--text-primary);
+    }
+    .hero h1 .accent { color: var(--sage-deep); }
+    .hero-desc {
+      font-size: 1.15rem; line-height: 1.75; color: var(--text-secondary);
+      max-width: 540px; margin-bottom: 2.5rem; font-weight: 400;
+    }
+    .hero-actions { display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 0.9rem 2.2rem; border-radius: 10px; border: none;
+      background: var(--sage-deep);
+      color: white; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      font-family: inherit; transition: all 0.3s ease;
+    }
+    .btn-primary:hover { background: #5a8e5e; transform: translateY(-2px); }
+    .btn-secondary {
+      padding: 0.9rem 2.2rem; border-radius: 10px;
+      border: 1.5px solid var(--border-medium); background: transparent;
+      color: var(--text-secondary); font-weight: 500; font-size: 0.95rem;
+      cursor: pointer; font-family: inherit; transition: all 0.3s ease;
+    }
+    .btn-secondary:hover { border-color: var(--sage-deep); color: var(--sage-deep); background: var(--sage-light); }
+    .hero-visual {
+      position: relative; height: 440px;
+      border-radius: 20px; overflow: hidden;
+      background: var(--sage-light);
+      border: 1px solid var(--border-light);
+    }
+    .hero-visual-texture {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(106, 158, 110, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(106, 158, 110, 0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-visual-content {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-visual svg { width: 220px; height: 220px; }
+    .hero-float-card {
+      position: absolute; padding: 0.85rem 1.2rem; border-radius: 12px;
+      background: white;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 4px 20px rgba(44, 62, 46, 0.06);
+      font-size: 0.82rem; font-weight: 500;
+    }
+    .hero-float-card.top { top: 1.5rem; right: 1.5rem; }
+    .hero-float-card.bottom { bottom: 1.5rem; left: 1.5rem; }
+    .hero-float-card .label { color: var(--text-tertiary); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 0.2rem; }
+    .hero-float-card .value { color: var(--text-primary); font-weight: 700; }
+    .hero-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--border-light); border: 1px solid var(--border-light);
+      border-radius: 14px; overflow: hidden; margin-top: 3.5rem;
+    }
+    .hero-metric {
+      background: var(--cream); padding: 1.5rem; text-align: left;
+    }
+    .hero-metric-value {
+      font-size: 1.6rem; font-weight: 800; color: var(--text-primary);
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .hero-metric-label {
+      font-size: 0.78rem; color: var(--text-tertiary); margin-top: 0.35rem;
+      font-weight: 500;
+    }
+    /* SECTIONS */
+    section { padding: 7rem 2.5rem; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-header {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: end;
+      margin-bottom: 4rem;
+    }
+    .section-header-left h2 {
+      font-size: clamp(2rem, 3.5vw, 2.6rem); font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--text-primary);
+    }
+    .section-header-left h2 .accent { color: var(--sage-deep); }
+    .section-header-right p {
+      font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7;
+      font-weight: 400;
+    }
+    .section-label {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--sage-deep); margin-bottom: 1rem;
+      padding: 0.35rem 0.85rem; border-radius: 6px;
+      background: var(--sage-light);
+    }
+    /* SOLID DIVIDER */
+    .section-divider {
+      height: 3px; border: none; margin: 0;
+      background: var(--sage);
+      opacity: 0.4;
+    }
+    /* STEPS */
+    .steps-section {
+      background: var(--warm-white);
+    }
+    .steps-section .texture-overlay {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(106, 158, 110, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      border: 1px solid var(--border-light); border-radius: 16px; overflow: hidden;
+      background: white;
+    }
+    .step-item {
+      padding: 2.5rem 2rem; position: relative;
+      border-right: 1px solid var(--border-light);
+      transition: background 0.4s ease;
+    }
+    .step-item:last-child { border-right: none; }
+    .step-item:hover { background: var(--sage-light); }
+    .step-num {
+      font-size: 0.7rem; font-weight: 700; color: var(--sage-deep);
+      margin-bottom: 1.5rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .step-icon-wrap {
+      width: 52px; height: 52px; border-radius: 14px; margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--sage-light);
+      border: 1px solid var(--border-light);
+    }
+    .step-icon-wrap svg { width: 24px; height: 24px; stroke: var(--sage-deep); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .step-item h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.65rem; color: var(--text-primary); }
+    .step-item p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; font-weight: 400; }
+    /* UMKM */
+    .umkm-section {
+      background: var(--cream);
+      position: relative;
+    }
+    .umkm-section .texture-overlay {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(106, 158, 110, 0.02),
+        rgba(106, 158, 110, 0.02) 1px,
+        transparent 1px,
+        transparent 12px
+      );
+      pointer-events: none;
+    }
+    .umkm-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .umkm-card {
+      background: white;
+      border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border-light);
+      transition: all 0.4s ease;
+    }
+    .umkm-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(44, 62, 46, 0.08); }
+    .umkm-img {
+      height: 200px; position: relative; overflow: hidden;
+    }
+    .umkm-card:nth-child(1) .umkm-img { background: var(--sage); }
+    .umkm-card:nth-child(2) .umkm-img { background: var(--gold); }
+    .umkm-card:nth-child(3) .umkm-img { background: var(--sky); }
+    .umkm-img-texture {
+      position: absolute; inset: 0; opacity: 0.15;
+      background-image: radial-gradient(circle, white 1.5px, transparent 1.5px);
+      background-size: 30px 30px;
+    }
+    .umkm-img-icon {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .umkm-img-icon svg { width: 70px; height: 70px; stroke: white; fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+    .umkm-body { padding: 1.5rem; }
+    .umkm-tag {
+      display: inline-block; padding: 0.3rem 0.75rem; border-radius: 6px;
+      font-size: 0.7rem; font-weight: 700; margin-bottom: 0.75rem;
+      letter-spacing: 0.02em; text-transform: uppercase;
+    }
+    .umkm-card:nth-child(1) .umkm-tag { background: var(--sage-light); color: var(--sage-deep); }
+    .umkm-card:nth-child(2) .umkm-tag { background: var(--gold-light); color: var(--gold-deep); }
+    .umkm-card:nth-child(3) .umkm-tag { background: var(--sky-light); color: var(--sky-deep); }
+    .umkm-body h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary); }
+    .umkm-body p { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; font-weight: 400; }
+    /* FLEET */
+    .fleet-section {
+      background: var(--sky-light);
+      position: relative;
+    }
+    .fleet-section .texture-overlay {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(90, 154, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90, 154, 184, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+    }
+    .fleet-showcase {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .fleet-visual {
+      position: relative; height: 420px; border-radius: 20px; overflow: hidden;
+      background: white;
+      border: 1px solid var(--border-light);
+    }
+    .fleet-visual-texture {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(90, 154, 184, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .fleet-visual-content {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .fleet-visual svg { width: 180px; height: 180px; }
+    .fleet-ring {
+      position: absolute; border-radius: 50%;
+      border: 1.5px solid rgba(106, 158, 110, 0.12);
+    }
+    .fleet-ring:nth-child(3) { width: 200px; height: 200px; animation: ringPulse 4s ease-in-out infinite; }
+    .fleet-ring:nth-child(4) { width: 280px; height: 280px; animation: ringPulse 4s ease-in-out infinite 0.5s; }
+    .fleet-ring:nth-child(5) { width: 360px; height: 360px; animation: ringPulse 4s ease-in-out infinite 1s; }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.4; transform: scale(1); }
+      50% { opacity: 0.1; transform: scale(1.05); }
+    }
+    .fleet-info h2 {
+      font-size: 2.4rem; font-weight: 800; line-height: 1.15; margin-bottom: 1.25rem;
+      letter-spacing: -0.02em; color: var(--text-primary);
+    }
+    .fleet-info > p { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 2.5rem; font-weight: 400; }
+    .fleet-specs { display: flex; flex-direction: column; gap: 0; }
+    .fleet-spec {
+      padding: 1.25rem 0; border-bottom: 1px solid var(--border-light);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .fleet-spec:last-child { border-bottom: none; }
+    .fleet-spec-label { font-size: 0.88rem; color: var(--text-secondary); font-weight: 500; }
+    .fleet-spec-value { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+    .fleet-spec-value span { color: var(--sage-deep); }
+    /* IMPACT */
+    .impact-section {
+      background: var(--warm-white);
+      position: relative;
+    }
+    .impact-section .texture-overlay {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(106, 158, 110, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+      pointer-events: none;
+    }
+    .impact-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    }
+    .impact-card {
+      padding: 2.5rem 1.5rem; border-radius: 18px; text-align: center;
+      background: white;
+      border: 1px solid var(--border-light);
+      transition: all 0.4s ease;
+    }
+    .impact-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(44, 62, 46, 0.06); }
+    .impact-icon {
+      width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 1.25rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .impact-card:nth-child(1) .impact-icon { background: var(--sage-light); }
+    .impact-card:nth-child(2) .impact-icon { background: var(--gold-light); }
+    .impact-card:nth-child(3) .impact-icon { background: var(--sky-light); }
+    .impact-card:nth-child(4) .impact-icon { background: var(--blush-light); }
+    .impact-icon svg { width: 24px; height: 24px; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .impact-card:nth-child(1) .impact-icon svg { stroke: var(--sage-deep); }
+    .impact-card:nth-child(2) .impact-icon svg { stroke: var(--gold-deep); }
+    .impact-card:nth-child(3) .impact-icon svg { stroke: var(--sky-deep); }
+    .impact-card:nth-child(4) .impact-icon svg { stroke: #c47a7a; }
+    .impact-value {
+      font-size: 2.4rem; font-weight: 800; color: var(--text-primary);
+      letter-spacing: -0.02em; line-height: 1;
+    }
+    .impact-label { font-size: 0.82rem; color: var(--text-tertiary); margin-top: 0.5rem; font-weight: 500; }
+    /* CTA */
+    .cta-section {
+      background: var(--sage-light);
+      text-align: center;
+      position: relative;
+    }
+    .cta-section .texture-overlay {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(106, 158, 110, 0.04),
+        rgba(106, 158, 110, 0.04) 1px,
+        transparent 1px,
+        transparent 10px
+      );
+      pointer-events: none;
+    }
+    .cta-content { max-width: 600px; margin: 0 auto; position: relative; z-index: 2; }
+    .cta-content h2 {
+      font-size: clamp(2rem, 3.5vw, 2.6rem); font-weight: 800;
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    .cta-content p {
+      font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7;
+      margin-bottom: 2.5rem; font-weight: 400;
+    }
+    .cta-form {
+      display: flex; gap: 0.65rem; max-width: 440px; margin: 0 auto;
+    }
+    .cta-input {
+      flex: 1; padding: 0.9rem 1.25rem; border-radius: 10px;
+      border: 1.5px solid var(--border-medium); background: white;
+      font-size: 0.95rem; font-family: inherit;
+      outline: none; transition: all 0.3s ease; font-weight: 400;
+    }
+    .cta-input:focus { border-color: var(--sage-deep); }
+    .cta-input::placeholder { color: var(--text-tertiary); }
+    .cta-btn {
+      padding: 0.9rem 1.75rem; border-radius: 10px; border: none;
+      background: var(--sage-deep);
+      color: white; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      font-family: inherit; transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { background: #5a8e5e; transform: translateY(-2px); }
+    .cta-note { font-size: 0.78rem; color: var(--text-tertiary); margin-top: 1rem; font-weight: 400; }
+    /* FOOTER */
+    footer {
+      padding: 3rem 2.5rem; text-align: center;
+      background: var(--warm-white); border-top: 1px solid var(--border-light);
+    }
+    .footer-logo {
+      font-weight: 800; font-size: 1.15rem; color: var(--text-primary); margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--sage-deep); }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; list-style: none; margin-bottom: 1.5rem; }
+    .footer-links a { text-decoration: none; color: var(--text-tertiary); font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--sage-deep); }
+    .footer-copy { font-size: 0.8rem; color: var(--text-tertiary); font-weight: 400; }
+    /* SCROLL ANIMATIONS */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { height: 320px; }
+      .section-header { grid-template-columns: 1fr; gap: 1rem; }
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .step-item { border-bottom: 1px solid var(--border-light); }
+      .step-item:nth-child(2) { border-right: none; }
+      .fleet-showcase { grid-template-columns: 1fr; gap: 3rem; }
+      .fleet-visual { height: 300px; }
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+      .umkm-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      section { padding: 5rem 1.5rem; }
+    }
+    @media (max-width: 600px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-item { border-right: none; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .hero-metrics { grid-template-columns: 1fr; }
+      .cta-form { flex-direction: column; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <div class="logo">kurir<span>eco</span></div>
+    <ul class="nav-links">
+      <li><a href="#cara-kerja">Cara Kerja</a></li>
+      <li><a href="#umkm">UMKM</a></li>
+      <li><a href="#armada">Armada</a></li>
+      <li><a href="#dampak">Dampak</a></li>
+    </ul>
+    <button class="nav-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Mulai Sekarang</button>
+  </nav>
+  <section class="hero">
+    <div class="hero-texture"></div>
+    <div class="hero-accent-bar"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-tag">Teras Samarinda</div>
+        <h1>Belanja dari UMKM Lokal,<br><span class="accent">Diantar Tanpa Emisi</span></h1>
+        <p class="hero-desc">KurirEco menghubungkan masyarakat Samarinda dengan produk terbaik dari UMKM di Teras Samarinda. Setiap pengiriman menggunakan motor listrik — cepat, bersih, dan ramah lingkungan.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Pesan Sekarang</button>
+          <button class="btn-secondary" onclick="document.getElementById('cara-kerja').scrollIntoView({behavior:'smooth'})">Lihat Proses</button>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <div class="hero-metric-value">150+</div>
+            <div class="hero-metric-label">UMKM mitra aktif</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-value">0g</div>
+            <div class="hero-metric-label">Emisi CO₂ per kirim</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-value">~30m</div>
+            <div class="hero-metric-label">Rata-rata waktu antar</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-visual-texture"></div>
+        <div class="hero-visual-content">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="70" stroke="var(--sage-deep)" stroke-width="1" opacity="0.2"/>
+            <circle cx="100" cy="100" r="50" stroke="var(--sky-deep)" stroke-width="1" opacity="0.25"/>
+            <circle cx="100" cy="100" r="30" stroke="var(--gold-deep)" stroke-width="1" opacity="0.3"/>
+            <path d="M88 108 L100 88 L112 108" stroke="var(--sage-deep)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="100" y1="88" x2="100" y2="120" stroke="var(--sage-deep)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="5" fill="var(--sage-deep)"/>
+            <line x1="65" y1="100" x2="78" y2="100" stroke="var(--sage-deep)" stroke-width="1" opacity="0.4"/>
+            <line x1="122" y1="100" x2="135" y2="100" stroke="var(--sage-deep)" stroke-width="1" opacity="0.4"/>
+            <line x1="100" y1="65" x2="100" y2="78" stroke="var(--sky-deep)" stroke-width="1" opacity="0.4"/>
+            <line x1="100" y1="122" x2="100" y2="135" stroke="var(--sky-deep)" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+        <div class="hero-float-card top">
+          <span class="label">Status Armada</span>
+          <span class="value">12 kurir beroperasi</span>
+        </div>
+        <div class="hero-float-card bottom">
+          <span class="label">Energi</span>
+          <span class="value">100% listrik terbarukan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+  <section class="steps-section" id="cara-kerja" style="position:relative;">
+    <div class="texture-overlay"></div>
+    <div class="section-inner" style="position:relative;z-index:2;">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-label">Proses</span>
+          <h2>Empat langkah,<br><span class="accent">nol ribet</span></h2>
+        </div>
+        <div class="section-header-right">
+          <p>Dari pilih produk sampai pesanan sampai di depan pintu — semua berjalan mulus, tanpa jejak karbon.</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item reveal">
+          <div class="step-num">Step 01</div>
+          <div class="step-icon-wrap">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </div>
+          <h3>Pilih produk UMKM</h3>
+          <p>Jelajahi katalog dari 150+ penjual di Teras Samarinda. Kuliner, kerajinan, fashion, dan lainnya.</p>
+        </div>
+        <div class="step-item reveal reveal-delay-1">
+          <div class="step-num">Step 02</div>
+          <div class="step-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Order via WhatsApp</h3>
+          <p>Kirim pesanan lewat WA atau aplikasi. Konfirmasi instan, harga transparan.</p>
+        </div>
+        <div class="step-item reveal reveal-delay-2">
+          <div class="step-num">Step 03</div>
+          <div class="step-icon-wrap">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Kurir listrik bergerak</h3>
+          <p>Kurir kami ambil pesanan pakai motor listrik. Senyap, cepat, tanpa polusi.</p>
+        </div>
+        <div class="step-item reveal reveal-delay-3">
+          <div class="step-num">Step 04</div>
+          <div class="step-icon-wrap">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Sampai di rumah</h3>
+          <p>Rata-rata 30 menit. Produk lokal favorit Anda, tanpa perlu keluar rumah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+  <section class="umkm-section" id="umkm">
+    <div class="texture-overlay"></div>
+    <div class="section-inner" style="position:relative;z-index:2;">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="section-label">UMKM</span>
+          <h2>Yang jualan di<br><span class="accent">Teras Samarinda</span></h2>
+        </div>
+        <div class="section-header-right">
+          <p>Setiap pesanan langsung mendukung pelaku usaha lokal. Ini beberapa yang sudah bergabung.</p>
+        </div>
+      </div>
+      <div class="umkm-grid">
+        <div class="umkm-card reveal">
+          <div class="umkm-img">
+            <div class="umkm-img-texture"></div>
+            <div class="umkm-img-icon">
+              <svg viewBox="0 0 80 80"><path d="M20 55 C20 40, 30 35, 40 35 C50 35, 60 40, 60 55"/><circle cx="40" cy="30" r="15"/><path d="M32 28 Q40 22, 48 28"/></svg>
+            </div>
+          </div>
+          <div class="umkm-body">
+            <span class="umkm-tag">Kuliner</span>
+            <h3>Nasi Kuning Bu Siti</h3>
+            <p>Sudah 12 tahun menjual nasi kuning khas Samarinda di Teras. Kini bisa dikirim tanpa emisi.</p>
+          </div>
+        </div>
+        <div class="umkm-card reveal reveal-delay-1">
+          <div class="umkm-img">
+            <div class="umkm-img-texture"></div>
+            <div class="umkm-img-icon">
+              <svg viewBox="0 0 80 80"><path d="M25 55 L40 20 L55 55 Z"/><line x1="32" y1="45" x2="48" y2="45"/><line x1="35" y1="35" x2="45" y2="35"/><circle cx="40" cy="62" r="8"/></svg>
+            </div>
+          </div>
+          <div class="umkm-body">
+            <span class="umkm-tag">Kerajinan</span>
+            <h3>Anyaman Dayak Modern</h3>
+            <p>Kerajinan tangan dari bahan alami Kalimantan dengan sentuhan desain kontemporer.</p>
+          </div>
+        </div>
+        <div class="umkm-card reveal reveal-delay-2">
+          <div class="umkm-img">
+            <div class="umkm-img-texture"></div>
+            <div class="umkm-img-icon">
+              <svg viewBox="0 0 80 80"><path d="M30 55 L30 35 C30 25, 50 25, 50 35 L50 55"/><ellipse cx="40" cy="55" rx="12" ry="4"/><path d="M38 25 Q40 18, 42 25"/></svg>
+            </div>
+          </div>
+          <div class="umkm-body">
+            <span class="umkm-tag">Minuman</span>
+            <h3>Kopi Bukit Soeharto</h3>
+            <p>Arabika single origin dari lereng Bukit Soeharto. Roasted lokal, dikirim segar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+  <section class="fleet-section" id="armada">
+    <div class="texture-overlay"></div>
+    <div class="section-inner" style="position:relative;z-index:2;">
+      <div class="fleet-showcase">
+        <div class="fleet-visual reveal">
+          <div class="fleet-visual-texture"></div>
+          <div class="fleet-ring"></div>
+          <div class="fleet-ring"></div>
+          <div class="fleet-ring"></div>
+          <div class="fleet-visual-content">
+            <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="55" stroke="var(--sage-deep)" stroke-width="1.5" stroke-dasharray="4 6" opacity="0.3"/>
+              <circle cx="100" cy="100" r="38" stroke="var(--sky-deep)" stroke-width="1.5" stroke-dasharray="3 8" opacity="0.35"/>
+              <circle cx="100" cy="100" r="22" stroke="var(--gold-deep)" stroke-width="1.5" opacity="0.4"/>
+              <path d="M90 106 L100 88 L110 106" stroke="var(--sage-deep)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="100" y1="88" x2="100" y2="118" stroke="var(--sage-deep)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="4" fill="var(--sage-deep)"/>
+              <line x1="68" y1="100" x2="78" y2="100" stroke="var(--sage-deep)" stroke-width="1" opacity="0.3"/>
+              <line x1="122" y1="100" x2="132" y2="100" stroke="var(--sage-deep)" stroke-width="1" opacity="0.3"/>
+              <line x1="100" y1="68" x2="100" y2="78" stroke="var(--sky-deep)" stroke-width="1" opacity="0.3"/>
+              <line x1="100" y1="122" x2="100" y2="132" stroke="var(--sky-deep)" stroke-width="1" opacity="0.3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="fleet-info reveal reveal-delay-1">
+          <span class="section-label">Armada</span>
+          <h2>Motor listrik.<br><span class="accent">Nol emisi.</span></h2>
+          <p>Setiap kurir menggunakan motor listrik yang senyap dan tanpa emisi. Pengiriman cepat dan kelestarian lingkungan berjalan bersama.</p>
+          <div class="fleet-specs">
+            <div class="fleet-spec">
+              <span class="fleet-spec-label">Tipe kendaraan</span>
+              <span class="fleet-spec-value">Motor listrik <span>EV-200</span></span>
+            </div>
+            <div class="fleet-spec">
+              <span class="fleet-spec-label">Emisi karbon</span>
+              <span class="fleet-spec-value"><span>0 g/km</span></span>
+            </div>
+            <div class="fleet-spec">
+              <span class="fleet-spec-label">Jarak tempuh</span>
+              <span class="fleet-spec-value"><span>80 km</span> / charge</span>
+            </div>
+            <div class="fleet-spec">
+              <span class="fleet-spec-label">Kecepatan maks</span>
+              <span class="fleet-spec-value"><span>60 km/j</span></span>
+            </div>
+            <div class="fleet-spec">
+              <span class="fleet-spec-label">Kapasitas muatan</span>
+              <span class="fleet-spec-value"><span>15 kg</span></span>
+            </div>
+            <div class="fleet-spec">
+              <span class="fleet-spec-label">Level kebisingan</span>
+              <span class="fleet-spec-value"><span>< 40 dB</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+  <section class="impact-section" id="dampak">
+    <div class="texture-overlay"></div>
+    <div class="section-inner" style="position:relative;z-index:2;">
+      <div class="section-header" style="text-align: center; display: block; max-width: 600px; margin: 0 auto 4rem;">
+        <span class="section-label">Dampak</span>
+        <h2>Angka yang<br><span class="accent">berarti</span></h2>
+        <p style="margin-top: 1rem;">Dampak nyata dari setiap pengiriman hijau yang kami lakukan untuk Samarinda.</p>
+      </div>
+      <div class="impact-grid">
+        <div class="impact-card reveal">
+          <div class="impact-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>
+          </div>
+          <div class="impact-value">2.4t</div>
+          <div class="impact-label">CO₂ dihemat per tahun</div>
+        </div>
+        <div class="impact-card reveal reveal-delay-1">
+          <div class="impact-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="impact-value">150+</div>
+          <div class="impact-label">UMKM mitra aktif</div>
+        </div>
+        <div class="impact-card reveal reveal-delay-2">
+          <div class="impact-icon">
+            <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <div class="impact-value">12K</div>
+          <div class="impact-label">Pengiriman sukses</div>
+        </div>
+        <div class="impact-card reveal reveal-delay-3">
+          <div class="impact-icon">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <div class="impact-value">4.9</div>
+          <div class="impact-label">Rating kepuasan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="section-divider">
+  <section class="cta-section" id="cta">
+    <div class="texture-overlay"></div>
+    <div class="section-inner" style="position:relative;z-index:2;">
+      <div class="cta-content reveal">
+        <span class="section-label">Mulai</span>
+        <h2>Siap belanja hijau<br>dari Teras Samarinda?</h2>
+        <p>Masukkan nomor WhatsApp Anda. Kami hubungi dalam beberapa menit untuk mulai pesan.</p>
+        <div class="cta-form">
+          <input type="tel" class="cta-input" placeholder="08xxxxxxxxxx">
+          <button class="cta-btn">Hubungi Kami</button>
+        </div>
+        <p class="cta-note">Tanpa spam. Hanya konfirmasi order.</p>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-logo">kurir<span>eco</span></div>
+    <ul class="footer-links">
+      <li><a href="#cara-kerja">Proses</a></li>
+      <li><a href="#umkm">UMKM</a></li>
+      <li><a href="#armada">Armada</a></li>
+      <li><a href="#dampak">Dampak</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 KurirEco — Pengiriman ramah lingkungan dari Teras Samarinda.</p>
+  </footer>
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 30);
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelector('.cta-btn').addEventListener('click', () => {
+      const input = document.querySelector('.cta-input');
+      if (input.value.trim()) {
+        alert('Terima kasih! Kami akan menghubungi ' + input.value + ' segera.');
+        input.value = '';
+      } else {
+        input.focus();
+        input.style.borderColor = 'var(--gold-deep)';
+        setTimeout(() => { input.style.borderColor = ''; }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>

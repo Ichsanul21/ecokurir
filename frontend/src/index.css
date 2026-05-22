@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #FAFAF9;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #F5F5F4;
+    --bg-muted: #E7E5E4;
+    --border: #E7E5E4;
+    --border-hover: #D6D3D1;
+    --text-primary: #1C1917;
+    --text-secondary: #57534E;
+    --text-tertiary: #A8A29E;
+    --text-inverse: #FFFFFF;
+    --accent: #F97316;
+    --accent-hover: #EA580C;
+    --accent-subtle: #FFF7ED;
+    --accent-border: #FED7AA;
+    --success: #16A34A;
+    --success-subtle: #F0FDF4;
+    --warning: #D97706;
+    --warning-subtle: #FFFBEB;
+    --danger: #DC2626;
+    --danger-subtle: #FEF2F2;
+    --info: #2563EB;
+    --info-subtle: #EFF6FF;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --radius-full: 9999px;
+    --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.04);
+    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    border-color: var(--border);
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-hover);
+    border-radius: var(--radius-full);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+  }
+
+  input, textarea, select, button {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium;
+    @apply rounded-lg transition-all duration-150;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent/30;
+    @apply active:scale-[0.98];
+    @apply disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100;
+    @apply select-none;
+  }
+  .btn-primary {
+    @apply bg-accent text-white;
+    @apply hover:bg-accent-hover focus:ring-accent/30;
+    @apply shadow-sm;
+  }
+  .btn-secondary {
+    @apply bg-bg-subtle text-text-secondary;
+    @apply hover:bg-bg-muted hover:text-text-primary focus:ring-border-hover;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-text-secondary;
+    @apply hover:bg-bg-subtle hover:text-text-primary;
+  }
+  .btn-danger {
+    @apply bg-danger text-white;
+    @apply hover:bg-red-600 focus:ring-danger/30;
+  }
+  .btn-outline {
+    @apply border border-border text-text-secondary bg-bg-elevated;
+    @apply hover:border-accent hover:text-accent;
+  }
+
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-lg;
+    @apply border border-border bg-bg-elevated;
+    @apply text-text-primary placeholder:text-text-tertiary;
+    @apply outline-none transition-all duration-150;
+    @apply focus:border-accent focus:ring-2 focus:ring-accent/10;
+  }
+
+  .card {
+    @apply bg-bg-elevated rounded-xl border border-border shadow-sm;
+    @apply transition-all duration-200;
+  }
+  .card:hover {
+    @apply shadow-md border-border-hover;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full;
+    @apply text-[11px] font-semibold;
+  }
+  .badge-accent {
+    @apply bg-accent-subtle text-accent;
+  }
+  .badge-success {
+    @apply bg-success-subtle text-success;
+  }
+  .badge-warning {
+    @apply bg-warning-subtle text-warning;
+  }
+  .badge-danger {
+    @apply bg-danger-subtle text-danger;
+  }
+  .badge-info {
+    @apply bg-info-subtle text-info;
+  }
+  .badge-neutral {
+    @apply bg-bg-subtle text-text-tertiary;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-lg;
+    @apply text-[11px] font-semibold;
+  }
+  .status-pending {
+    @apply bg-warning-subtle text-warning;
+  }
+  .status-confirmed, .status-searching_courier {
+    @apply bg-info-subtle text-info;
+  }
+  .status-assigned, .status-picked_up, .status-in_transit {
+    @apply bg-accent-subtle text-accent;
+  }
+  .status-delivered {
+    @apply bg-success-subtle text-success;
+  }
+  .status-cancelled {
+    @apply bg-danger-subtle text-danger;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-20 text-center;
+  }
+  .empty-state-icon {
+    @apply w-14 h-14 rounded-2xl bg-bg-subtle flex items-center justify-center mb-4;
+  }
+  .empty-state-title {
+    @apply text-sm font-semibold text-text-primary mb-1;
+  }
+  .empty-state-desc {
+    @apply text-sm text-text-tertiary;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  }
+  .bg-gradient-accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  }
+  .bg-gradient-subtle {
+    background: linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg) 100%);
+  }
+  .shadow-accent {
+    box-shadow: 0 0 24px rgba(249, 115, 22, 0.15);
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
